@@ -1,0 +1,349 @@
+
+<!-- Header Section -->
+<header class="header">
+    <div class="header-container">
+      <div class="logo-container">
+        <div class="logo">
+          <span class="logo-icon">⚽</span>
+          <span class="logo-text">GoalForecasts</span>
+        </div>
+        <div class="tagline">Professional Match Predictions</div>
+      </div>
+      
+      <nav class="nav">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a routerLink="/" routerLinkActive="" class="nav-link">
+              <span class="nav-icon">🏠</span>
+              <span class="nav-text">Home</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a routerLink="/predictions" routerLinkActive="active" class="nav-link">
+              <span class="nav-icon">🔮</span>
+              <span class="nav-text">Predictions</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link premium-link">
+              <span class="nav-icon">💎</span>
+              <span class="nav-text">Premium</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="/contact" class="nav-link">
+              <span class="nav-icon">📞</span>
+              <span class="nav-text">Contact</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      
+      <div class="header-actions">
+        <button class="search-btn">
+          <svg class="search-icon" viewBox="0 0 24 24">
+            <path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 0 0 1.48-5.34c-.47-2.78-2.79-5-5.59-5.34a6.505 6.505 0 0 0-7.27 7.27c.34 2.8 2.56 5.12 5.34 5.59a6.5 6.5 0 0 0 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+          </svg>
+        </button>
+        <button class="user-btn">
+          <svg class="user-icon" viewBox="0 0 24 24">
+            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+          </svg>
+        </button>
+        <button class="mobile-menu-btn">
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  
+ 
+ <!-- Page Title Section -->
+<section class="page-title-section">
+    <div class="title-container">
+      <div class="breadcrumbs">
+        <a href="/">Home</a>
+        <span class="divider">/</span>
+        <a href="/predictions">Predictions</a>
+        <span class="divider">/</span>
+        <span class="current">Match Predictions</span>
+      </div>
+      
+      <h1 class="main-title">
+        <span class="title-text">Match Predictions</span>
+        <span class="title-icon">🔮</span>
+      </h1>
+      
+      <p class="subtitle">Expert statistical forecasts for upcoming matches with <span class="highlight">78-92% accuracy</span></p>
+      
+      <div class="title-actions">
+        <button class="action-btn quick-picks">
+          <svg class="action-icon" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          Quick Picks
+        </button>
+        <button class="action-btn filter-toggle">
+          <svg class="action-icon" viewBox="0 0 24 24">
+            <path d="M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z"/>
+          </svg>
+          Filters
+        </button>
+      </div>
+    </div>
+    
+    
+  </section>
+  
+ <!-- filter-bar.component.html -->
+ <section class="filter-bar">
+    <div class="container">
+      <!-- League Filter -->
+      <div class="filter-group">
+        <label for="league" class="filter-label">
+          <svg class="filter-icon" viewBox="0 0 24 24">
+            <path d="M3 5H1v16c0 1.1.9 2 2 2h16v-2H3V5zm18-4H7c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 16H7V3h14v14z"/>
+          </svg>
+          League
+        </label>
+        <select id="league" class="styled-select" [(ngModel)]="selectedLeague">
+          <option *ngFor="let league of leagues" [value]="league.value">{{league.name}}</option>
+        </select>
+      </div>
+  
+      <!-- Date Range Filter -->
+      <div class="filter-group">
+        <label for="date-range" class="filter-label">
+          <svg class="filter-icon" viewBox="0 0 24 24">
+            <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM9 10H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm-8 4H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z"/>
+          </svg>
+          Date Range
+        </label>
+        <div class="date-picker-wrapper">
+          <input type="text" id="date-range" class="styled-select date-input" 
+                 [value]="dateRangeDisplay" 
+                 (click)="toggleDatePicker()"
+                 readonly
+                 placeholder="Select date range">
+          
+          <div class="date-picker" *ngIf="showDatePicker">
+            <div class="date-picker-header">
+              <button class="nav-button" (click)="previousMonth()">
+                <svg viewBox="0 0 24 24" width="16" height="16">
+                  <path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"/>
+                </svg>
+              </button>
+              <div class="current-month">{{ currentMonth | date:'MMMM yyyy' }}</div>
+              <button class="nav-button" (click)="nextMonth()">
+                <svg viewBox="0 0 24 24" width="16" height="16">
+                  <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
+                </svg>
+              </button>
+            </div>
+            
+            <div class="day-names">
+              <div class="day-name" *ngFor="let day of dayNames">{{ day }}</div>
+            </div>
+            
+            <div class="days-grid">
+              <div class="day" 
+                   *ngFor="let day of calendarDays" 
+                   [class.disabled]="day.isDisabled"
+                   [class.selected]="day.isSelected"
+                   (click)="selectDate(day)">
+                {{ day.date.getDate() }}
+              </div>
+            </div>
+            
+            <div class="date-picker-actions">
+              <button class="action-button secondary" (click)="cancelDateSelection()">Cancel</button>
+              <button class="action-button primary" (click)="applyDateSelection()">Apply</button>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Sort Filter -->
+      <div class="filter-group">
+        <label for="sort" class="filter-label">
+          <svg class="filter-icon" viewBox="0 0 24 24">
+            <path d="M3 18h6v-2H3v2zM3 6v2h18V6H3zm0 7h12v-2H3v2z"/>
+          </svg>
+          Sort By
+        </label>
+        <select id="sort" class="styled-select" [(ngModel)]="selectedSort">
+          <option *ngFor="let sort of sortOptions" [value]="sort.value">{{sort.name}}</option>
+        </select>
+      </div>
+  
+      <button class="filter-btn" (click)="applyFilters()">
+        <svg class="filter-btn-icon" viewBox="0 0 24 24">
+          <path d="M7 6h10l-5.01 6.3L7 6zm-2.75-.39C6.27 8.2 10 13 10 13v6c0 .55.45 1 1 1h2c.55 0 1-.45 1-1v-6s3.72-4.8 5.74-7.39c.51-.66.04-1.61-.79-1.61H5.04c-.83 0-1.3.95-.79 1.61z"/>
+        </svg>
+        Apply Filters
+      </button>
+    </div>
+  </section> 
+  
+ <!-- predictions.component.html -->
+<section class="predictions">
+  <div class="container">
+    <div *ngFor="let match of matches; let i = index" 
+         class="prediction-card" 
+         [class.high-confidence]="match.confidence > 75"
+         [ngClass]="{
+           'second-card': i === 1,
+           'third-card': i === 2
+         }">
+
+      <!-- Match Header -->
+      <div class="match-header">
+        <div class="teams">
+          <!-- Home Team -->
+          <div class="team home-team">
+            <div class="team-logo" [style.background-color]="getTeamColor(match.homeTeam)">
+              {{ match.homeTeam | slice:0:1 }}
+            </div>
+            <span class="team-name">{{ match.homeTeam }}</span>
+            <span class="team-odds" *ngIf="match.homeWinOdds">
+              {{ match.homeWinOdds | number:'1.2-2' }}
+            </span>
+          </div>
+
+          <!-- Match Info -->
+          <div class="match-info">
+            <div class="vs">vs</div>
+            <div class="match-time">
+              <span class="time">{{ match.time }}</span>
+              <span class="date">{{ match.date | date:'MMM d, y' }}</span>
+            </div>
+          </div>
+
+          <!-- Away Team -->
+          <div class="team away-team">
+            <div class="team-logo" [style.background-color]="getTeamColor(match.awayTeam)">
+              {{ match.awayTeam | slice:0:1 }}
+            </div>
+            <span class="team-name">{{ match.awayTeam }}</span>
+            <span class="team-odds" *ngIf="match.awayWinOdds">
+              {{ match.awayWinOdds | number:'1.2-2' }}
+            </span>
+          </div>
+        </div>
+
+        <!-- League Info -->
+        <div class="league-info">
+          <span class="league-badge" [ngClass]="getLeagueClass(match.league)">
+            {{ match.league }}
+          </span>
+          <span class="venue">
+            <svg class="venue-icon" viewBox="0 0 24 24">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+            {{ match.venue }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Prediction Content -->
+      <div class="prediction-content">
+        <!-- Confidence Meter -->
+        <div class="confidence-meter">
+          <div class="confidence-info">
+            <span class="confidence-label">Prediction Confidence</span>
+            <span class="confidence-value">{{ match.confidence }}%</span>
+          </div>
+          <div class="meter">
+            <div class="progress" [style.width.%]="match.confidence"></div>
+          </div>
+        </div>
+
+        <!-- Key Predictions -->
+        <div class="key-predictions">
+          <div class="prediction" *ngFor="let pred of match.keyPredictions">
+            <span class="prediction-label">{{ pred.label }}</span>
+            <span class="prediction-value" [class.high-value]="pred.highlight">
+              {{ pred.value }}
+              <span class="prediction-odds" *ngIf="pred.odds">({{ pred.odds | number:'1.2-2' }})</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Expert Analysis -->
+        <div class="analysis" [class.collapsed]="!match.showAnalysis" (click)="toggleAnalysis(match)">
+          <div class="analysis-header">
+            <h4>
+              <svg class="analysis-icon" viewBox="0 0 24 24">
+                <path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+              </svg>
+              Expert Analysis
+            </h4>
+            <svg class="toggle-icon" viewBox="0 0 24 24">
+              <path d="M7 10l5 5 5-5z"/>
+            </svg>
+          </div>
+          <div class="analysis-content">
+            <p>{{ match.analysis }}</p>
+            <div class="stats-grid" *ngIf="match.stats">
+              <div class="stat" *ngFor="let stat of match.stats">
+                <span class="stat-value">{{ stat.value }}</span>
+                <span class="stat-label">{{ stat.label }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card Actions -->
+      <div class="card-actions">
+        <button class="action-btn bookmark-btn" (click)="toggleBookmark(match)">
+          <svg class="action-icon" viewBox="0 0 24 24">
+            <path [attr.d]="match.isBookmarked ? 'M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z' : 'M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15l-5-2.18L7 18V5h10v13z'"/>
+          </svg>
+          {{ match.isBookmarked ? 'Saved' : 'Save' }}
+        </button>
+        <button class="action-btn share-btn" (click)="sharePrediction(match)">
+          <svg class="action-icon" viewBox="0 0 24 24">
+            <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/>
+          </svg>
+          Share
+        </button>
+        <button class="action-btn bet-btn" *ngIf="match.betLink">
+          <svg class="action-icon" viewBox="0 0 24 24">
+            <path d="M15 15H5v4h14v-4h-4zm-7-9l3-3 3 3h-2v6h-2V6H8z"/>
+          </svg>
+          Place Bet
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+  
+  <!-- Pagination -->
+  <section class="pagination">
+    <div class="container">
+      <button class="load-more">Load More Predictions</button>
+      <div class="page-numbers">
+        <button class="active">1</button>
+        <button>2</button>
+        <button>3</button>
+        <span>...</span>
+        <button>10</button>
+      </div>
+    </div>
+  </section>
+
+   <!-- Footer -->
+   <footer class="footer">
+    <div class="footer-links">
+      <a href="#">Predictions</a> | <a href="#">Contact</a> | <a href="#">Privacy</a>
+    </div>
+    <div class="social-media">
+      <!-- Add social media icons here -->
+      <a href="#"> X </a> | <a href="#"> Instagram </a>
+    </div>
+    <p>Copyright © 2025 GoalForecasts</p>
+  </footer>
